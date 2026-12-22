@@ -222,7 +222,7 @@ footer a{color:var(--accent)}
       <p class="sub">每千名長者床位數；虛線為全國平均</p>
     </div>
     <svg id="e2chart" preserveAspectRatio="xMidYMid meet" role="img" aria-label="各縣市每千名長者住宿式床位數"></svg>
-    <div class="legend cfoot"><span><i class="sw" style="background:var(--series-1)"></i>一般護理之家</span><span><i class="sw" style="background:var(--seq-1)"></i>其他住宿式機構</span><span><b style="color:var(--text-primary)">粗體</b>＝合計</span></div>
+    <div class="legend cfoot"><span><i class="sw" style="background:var(--series-1)"></i>一般護理之家</span><span><i class="sw" style="background:var(--series-2)"></i>其他住宿式機構</span><span>整條長度與<b style="color:var(--text-primary)">粗體數字</b>＝合計</span></div>
   </div>
 </div>
 <p class="note" style="margin:10px 0 0">住宿式機構床位數與推估需求床數取自行政院公布之 114 年各縣市住宿式機構床位資料（28-4 子指標）；「其他住宿式機構」＝住宿式機構床位數－本頁一般護理之家開放床數，包含住宿式長照機構、老人福利機構等。該資料未逐項列出納入的機構類型，解讀時以總量為主。金門縣、連江縣未繪於地圖。各項每千名床位數分別四捨五入，合計以總床位數計算。</p>
@@ -545,10 +545,11 @@ document.getElementById('ins3').innerHTML = `<b>初步發現：</b>115～119 年
     const g = svg.append('g').selectAll('g').data(rows2).join('g').attr('class', 'row').attr('transform', (d, i) => `translate(0,${y0 + i * rh})`);
     g.append('text').attr('class', 'lbl').attr('x', L - 8).attr('y', rh / 2 + 3).attr('text-anchor', 'end').text(d => d.county);
     const bx = d => x(d.nh_per_1k);
-    g.append('rect').attr('x', L).attr('y', 3).attr('height', rh - 7).attr('width', d => Math.max(0, bx(d) - L)).attr('fill', 'var(--series-1)');
-    g.append('rect').attr('x', d => bx(d) + (d.nh_per_1k > 0 ? 1.5 : 0)).attr('y', 3).attr('height', rh - 7).attr('rx', 3).attr('width', d => Math.max(0, x(d.res_per_1k) - bx(d) - 1.5)).attr('fill', 'var(--seq-1)');
+    const bh = rh - 7, rr = 3;
+    g.append('path').attr('fill', 'var(--series-2)').attr('d', d => { const x1 = x(d.res_per_1k); return `M${L},3H${x1 - rr}a${rr},${rr} 0 0 1 ${rr},${rr}V${3 + bh - rr}a${rr},${rr} 0 0 1 -${rr},${rr}H${L}z`; });
+    g.append('rect').attr('x', L).attr('y', 3).attr('height', bh).attr('width', d => Math.max(0, bx(d) - L)).attr('fill', 'var(--series-1)');
     g.filter(d => bx(d) - L >= 20).append('text').attr('x', d => (L + bx(d)) / 2).attr('y', rh / 2 + 3).attr('text-anchor', 'middle').style('fill', '#fff').style('font-size', '11px').style('font-weight', 600).text(d => d.nh);
-    g.filter(d => x(d.res_per_1k) - bx(d) >= 20).append('text').attr('x', d => (bx(d) + x(d.res_per_1k)) / 2).attr('y', rh / 2 + 3).attr('text-anchor', 'middle').style('font-size', '11px').attr('class', 'lbl').text(d => d.oth);
+    g.filter(d => x(d.res_per_1k) - bx(d) >= 20).append('text').attr('x', d => (bx(d) + x(d.res_per_1k)) / 2).attr('y', rh / 2 + 3).attr('text-anchor', 'middle').style('fill', '#1f1f1f').style('font-size', '11px').style('font-weight', 600).text(d => d.oth);
     g.append('text').attr('class', 'lbl').attr('x', d => x(d.res_per_1k) + 5).attr('y', rh / 2 + 3).style('font-weight', 700).attr('stroke', 'var(--surface-1)').attr('stroke-width', 4).attr('paint-order', 'stroke').text(d => d.tot);
     g.append('rect').attr('class', 'hit pick').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rh).attr('tabindex', 0).attr('role', 'button').attr('aria-label', d => `${d.county} ${d.tot}`)
       .on('mousemove', (e, d) => { showTip(e, tip2(d)); hover2(d.county); }).on('mouseleave', () => { hideTip(); hover2(null); })
