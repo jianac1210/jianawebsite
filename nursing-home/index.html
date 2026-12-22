@@ -251,8 +251,8 @@ footer{border-top:1px dashed rgba(14,138,140,.3);padding-top:16px}
 <p class="sub">依衛福部 113、114 年度一般護理之家評鑑結果名單。</p>
 <div class="kpi2" id="e1kpi"></div>
 <div class="card">
-  <h3>主要縣市不合格比率：113 → 114 年度</h3>
-  <p class="sub">只列兩年受評皆 5 家以上的縣市，另列全國</p>
+  <h3>各縣市不合格比率：113 → 114 年度</h3>
+  <p class="sub">列出全國及 113 或 114 年度有受評機構的 20 個縣市，依 114 年度不合格比率排序；受評家數少的縣市比率波動大，請一併看右側家數</p>
   <svg id="e1chart" width="100%" role="img" aria-label="113 與 114 年度各縣市不合格比率比較"></svg>
   <div class="legend"><span><i class="sw dot" style="background:var(--text-secondary)"></i>113 年度</span><span><i class="sw dot" style="background:var(--series-1)"></i>114 年度</span></div>
 </div>
@@ -563,26 +563,40 @@ document.getElementById('ins3').innerHTML = `<b>初步發現：</b>115～119 年
     ['合格比率', `${pc(pass113)} → <b>${pc(pass114)}</b>`],
     ['113 年不合格者追蹤', `${T.f113} 家中 ${T.re_ev} 家於 114 年再評，<b>${T.re_ev - T.re_fail}</b> 家合格`]
   ].map(([l, v]) => `<div class="card"><div class="l">${l}</div><div class="v" style="font-size:18px;font-weight:400">${v}</div></div>`).join('');
-  const rows1 = X.county.filter(c => c.ev113 >= 5 && c.ev114 >= 5).map(c => ({k: c.county, a: c.f113 / c.ev113 * 100, b: c.f114 / c.ev114 * 100, n1: c.ev113, n2: c.ev114, f1: c.f113, f2: c.f114})).sort((p, q) => q.b - p.b);
+  const rt = (f, n) => n > 0 ? f / n * 100 : null;
+  const rows1 = X.county.filter(c => c.ev113 > 0 || c.ev114 > 0).map(c => ({k: c.county, a: rt(c.f113, c.ev113), b: rt(c.f114, c.ev114), n1: c.ev113, n2: c.ev114, f1: c.f113, f2: c.f114}))
+    .sort((p, q) => (q.b ?? -1) - (p.b ?? -1) || q.n2 - p.n2);
   rows1.unshift({k: '全國', a: T.f113 / T.ev113 * 100, b: T.f114 / T.ev114 * 100, n1: T.ev113, n2: T.ev114, f1: T.f113, f2: T.f114, nat: true});
   {
-    const W = 760, L = 70, R = 60, rh = 36, y0 = 10, H = y0 + rows1.length * rh + 30;
+    const W = 760, L = 70, R = 120, rh = 34, y0 = 26, H = y0 + rows1.length * rh + 30;
     const svg = d3.select('#e1chart').attr('viewBox', `0 0 ${W} ${H}`);
-    const x = d3.scaleLinear().domain([0, 45]).range([L, W - R]);
-    svg.append('g').selectAll('line').data([0, 10, 20, 30, 40]).join('line').attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', y0).attr('y2', H - 24).attr('stroke', 'var(--grid)');
-    svg.append('g').selectAll('text').data([0, 10, 20, 30, 40]).join('text').attr('x', d => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text(d => d + '%');
+    const x = d3.scaleLinear().domain([0, 100]).range([L, W - R]);
+    const ticks = [0, 20, 40, 60, 80, 100];
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', y0).attr('y2', H - 24).attr('stroke', 'var(--grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', d => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text(d => d + '%');
+    svg.append('text').attr('x', W - R + 14).attr('y', y0 - 8).text('受評家數 113→114');
+    svg.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', rh).attr('fill', 'var(--tint-teal, transparent)').attr('opacity', .6);
     const g = svg.append('g').selectAll('g').data(rows1).join('g').attr('transform', (d, i) => `translate(0,${y0 + i * rh + rh / 2})`);
     g.append('text').attr('class', 'lbl').attr('x', L - 10).attr('y', 4).attr('text-anchor', 'end').style('font-weight', d => d.nat ? 700 : null).text(d => d.k);
-    g.append('line').attr('x1', d => x(Math.min(d.a, d.b))).attr('x2', d => x(Math.max(d.a, d.b))).attr('stroke', 'var(--text-secondary)').attr('stroke-opacity', .45).attr('stroke-width', 2);
-    g.append('circle').attr('cx', d => x(d.a)).attr('r', 5).attr('fill', 'var(--text-secondary)');
-    g.append('circle').attr('cx', d => x(d.b)).attr('r', 6.5).attr('fill', 'var(--series-1)');
-    g.append('text').attr('x', d => d.a <= d.b ? x(d.a) - 10 : x(d.a) + 10).attr('y', 4).attr('text-anchor', d => d.a <= d.b ? 'end' : 'start').text(d => d.a.toFixed(0) + '%');
-    g.append('text').attr('class', 'lbl').attr('x', d => d.b >= d.a ? x(d.b) + 11 : x(d.b) - 11).attr('y', 4).attr('text-anchor', d => d.b >= d.a ? 'start' : 'end').style('font-weight', 600).text(d => d.b.toFixed(0) + '%');
+    const both = g.filter(d => d.a != null && d.b != null);
+    both.append('line').attr('x1', d => x(Math.min(d.a, d.b))).attr('x2', d => x(Math.max(d.a, d.b))).attr('stroke', 'var(--text-secondary)').attr('stroke-opacity', .45).attr('stroke-width', 2);
+    g.filter(d => d.a != null).append('circle').attr('cx', d => x(d.a)).attr('r', 5).attr('fill', 'var(--text-secondary)');
+    g.filter(d => d.b != null).append('circle').attr('cx', d => x(d.b)).attr('r', 6.5).attr('fill', 'var(--series-1)');
+    // label placement: preferred side away from the other dot; flip or lift when it would hit the name column or the count column
+    const place = (v, other, gap) => { const cx = x(v), w = 34, wantLeft = other != null && other > v;
+      if (wantLeft && cx - gap - w >= L + 2) return {x: cx - gap, a: 'end', y: 4};
+      if (!wantLeft && cx + gap + w <= W - R - 4) return {x: cx + gap, a: 'start', y: 4};
+      if (!wantLeft && cx - gap - w >= L + 2 && (other == null || other < v - 8)) return {x: cx - gap, a: 'end', y: 4};
+      return {x: cx, a: 'middle', y: -9}; };
+    both.filter(d => Math.abs(d.a - d.b) > 0.01).each(function(d){ const q = place(d.a, d.b, 10); d3.select(this).append('text').attr('x', q.x).attr('y', q.y).attr('text-anchor', q.a).attr('stroke', 'var(--surface-1)').attr('stroke-width', 5).attr('paint-order', 'stroke').style('font-size', q.y < 0 ? '10.5px' : null).text(d.a.toFixed(0) + '%'); });
+    g.filter(d => d.b != null).each(function(d){ const same = d.a != null && Math.abs(d.a - d.b) < 0.01; const q = place(d.b, same ? null : d.a, 11); d3.select(this).append('text').attr('class', 'lbl').attr('x', q.x).attr('y', q.y).attr('text-anchor', q.a).attr('stroke', 'var(--surface-1)').attr('stroke-width', 5).attr('paint-order', 'stroke').style('font-weight', 600).style('font-size', q.y < 0 ? '10.5px' : null).text(d.b.toFixed(0) + '%' + (same ? '（兩年相同）' : '')); });
+    g.append('text').attr('x', W - R + 14).attr('y', 4).style('font-variant-numeric', 'tabular-nums').text(d => `${d.n1 || '—'} → ${d.n2 || '—'} 家`);
     g.append('rect').attr('class', 'hit').attr('x', 0).attr('y', -rh / 2).attr('width', W).attr('height', rh)
-      .on('mousemove', (e, d) => showTip(e, `<b>${d.k}</b><br>113 年度：受評 ${d.n1} 家，不合格 ${d.f1} 家（${pc(d.a)}）<br>114 年度：受評 ${d.n2} 家，不合格 ${d.f2} 家（${pc(d.b)}）`)).on('mouseleave', hideTip);
+      .on('mousemove', (e, d) => showTip(e, `<b>${d.k}</b><br>113 年度：${d.n1 ? `受評 ${d.n1} 家，不合格 ${d.f1} 家（${pc(d.a)}）` : '無受評機構'}<br>114 年度：${d.n2 ? `受評 ${d.n2} 家，不合格 ${d.f2} 家（${pc(d.b)}）` : '無受評機構'}`)).on('mouseleave', hideTip);
   }
-  const up = rows1.filter(r => !r.nat && r.b > r.a + 1).map(r => r.k), dn = rows1.filter(r => !r.nat && r.b < r.a - 1).map(r => r.k);
-  document.getElementById('e1ins').innerHTML = `<b>延伸發現：</b>114 年度受評家數是 113 年度的 ${(T.ev114 / T.ev113).toFixed(1)} 倍，合格比率由 ${pc(pass113)} 升至 ${pc(pass114)}。主要縣市中，${dn.join('、')}的不合格比率下降，${up.join('、')}上升，其中高雄市由 ${pc(rows1.find(r => r.k === '高雄市').a)} 升至 ${pc(rows1.find(r => r.k === '高雄市').b)}，是 114 年度最需關注的縣市。113 年度不合格的 ${T.f113} 家中，${T.re_ev} 家於 114 年度再評、${T.re_ev - T.re_fail} 家改善為合格，仍有 ${T.re_fail} 家連續不合格；另 ${T.f113 - T.re_ev} 家未列於 114 年度名單。兩年受評的機構組成不同（113 年度多為新北市、臺南市），比率差異不全然代表品質變化。`;
+  const main1 = rows1.filter(r => r.nat || (r.n1 >= 5 && r.n2 >= 5));
+  const up = main1.filter(r => !r.nat && r.b > r.a + 1).map(r => r.k), dn = main1.filter(r => !r.nat && r.b < r.a - 1).map(r => r.k);
+  document.getElementById('e1ins').innerHTML = `<b>延伸發現：</b>114 年度受評家數是 113 年度的 ${(T.ev114 / T.ev113).toFixed(1)} 倍，合格比率由 ${pc(pass113)} 升至 ${pc(pass114)}。兩年受評皆 5 家以上的主要縣市中，${dn.join('、')}的不合格比率下降，${up.join('、')}上升，其中高雄市由 ${pc(rows1.find(r => r.k === '高雄市').a)} 升至 ${pc(rows1.find(r => r.k === '高雄市').b)}，是 114 年度最需關注的縣市。113 年度不合格的 ${T.f113} 家中，${T.re_ev} 家於 114 年度再評、${T.re_ev - T.re_fail} 家改善為合格，仍有 ${T.re_fail} 家連續不合格；另 ${T.f113 - T.re_ev} 家未列於 114 年度名單。兩年受評的機構組成不同（113 年度多為新北市、臺南市），比率差異不全然代表品質變化。`;
 
   // E2 (integers, map linked with ranking)
   const nat2 = T.res_beds / T.pop65 * 1000, natNh = T.nh_beds / T.pop65 * 1000;
