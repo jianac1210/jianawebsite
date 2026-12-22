@@ -188,7 +188,7 @@ footer a{color:var(--accent)}
 <p class="insight" id="ins3"></p>
 
 <h2 id="ext">期末延伸分析</h2>
-<p class="sub">依期中報告提出的四項延伸規劃，進一步串接評鑑名單、完整住宿式資源與人力統計，並準備 Tableau 版儀表板。</p>
+<p class="sub">依期中報告提出的延伸規劃，進一步串接兩年度評鑑名單與完整住宿式資源資料。</p>
 
 <div class="ext-head" id="e1"><span class="ext-tag">E1</span><h3>113 與 114 年度評鑑結果比較</h3></div>
 <p class="sub">依衛福部 113、114 年度一般護理之家評鑑結果名單。</p>
@@ -202,33 +202,31 @@ footer a{color:var(--accent)}
 <p class="insight" id="e1ins"></p>
 
 <div class="ext-head" id="e2"><span class="ext-tag">E2</span><h3>完整長照住宿資源密度</h3></div>
-<p class="sub">一般護理之家之外，再納入住宿式長照機構、老人福利機構等住宿式機構床位，計算每千名 65 歲以上長者的住宿式床位數。</p>
-<div class="card">
-  <svg id="e2chart" width="100%" role="img" aria-label="各縣市每千名長者住宿式機構床位數"></svg>
-  <div class="legend"><span><i class="sw" style="background:var(--series-1)"></i>一般護理之家</span><span><i class="sw" style="background:var(--seq-1)"></i>其他住宿式機構（住宿式長照、老人福利機構等）</span><span><i class="sw" style="background:transparent;border:1.5px dashed var(--text-secondary)"></i>全國平均</span></div>
-  <p class="note" style="margin:8px 0 0">住宿式機構床位數與推估需求床數取自行政院公布之 114 年各縣市住宿式機構床位資料（28-4 子指標）；「其他住宿式機構」＝住宿式機構床位數－本頁一般護理之家開放床數。該資料未逐項列出納入的機構類型，解讀時以總量為主。</p>
-</div>
-<p class="insight" id="e2ins"></p>
-
-<div class="ext-head" id="e3"><span class="ext-tag">E3</span><h3>人力配置與評鑑結果</h3></div>
-<p class="sub">依「全國一般護理之家護理人員及照顧服務員人力統計表」（114 年 12 月），計算各縣市每 100 床的人力，對照 114 年度不合格比率。</p>
-<div class="card">
-  <div class="toggle" role="group" aria-label="人力類別">
-    <button id="bt-aide" aria-pressed="true">照顧服務員</button>
-    <button id="bt-nurse" aria-pressed="false">護理人員</button>
+<p class="sub">一般護理之家之外，再納入住宿式長照機構、老人福利機構等住宿式機構床位，計算每千名 65 歲以上長者的住宿式床位數（四捨五入為整數）。地圖與右側排序互相連動。</p>
+<div class="selbar" id="e2sel" aria-live="polite"></div>
+<div class="mapgrid">
+  <div class="card">
+    <div class="chead">
+      <div class="toggle" role="group" aria-label="E2 地圖指標">
+        <button id="e2-all" aria-pressed="true">全部住宿式床位</button>
+        <button id="e2-nh" aria-pressed="false">一般護理之家</button>
+        <button id="e2-oth" aria-pressed="false">其他住宿式機構</button>
+      </div>
+    </div>
+    <svg id="e2map" viewBox="0 0 460 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="各縣市每千名長者住宿式床位地圖"></svg>
+    <div class="legend cfoot" id="e2maplegend"></div>
   </div>
-  <svg id="e3chart" width="100%" role="img" aria-label="各縣市每百床人力與 114 年度不合格比率"></svg>
-  <div class="legend"><span><i class="sw dot" style="background:var(--series-1)"></i>縣市（圓點大小＝114 年度受評家數）</span><span><i class="sw" style="background:transparent;border:1.5px dashed var(--text-secondary)"></i><span id="e3ref">法定最低</span></span></div>
-  <p class="note" style="margin:8px 0 0">法定最低依《護理機構分類設置標準》：一般護理之家護理人員每 15 床 1 人（約每百床 6.7 人）、照顧服務員每 5 床 1 人（每百床 20 人）。人力統計只有縣市合計，無法對應到個別機構，因此僅能觀察縣市層級的關係。</p>
+  <div class="card">
+    <div class="chead">
+      <h3>各縣市排序</h3>
+      <p class="sub">每千名長者床位數；虛線為全國平均</p>
+    </div>
+    <svg id="e2chart" preserveAspectRatio="xMidYMid meet" role="img" aria-label="各縣市每千名長者住宿式床位數"></svg>
+    <div class="legend cfoot"><span><i class="sw" style="background:var(--series-1)"></i>一般護理之家</span><span><i class="sw" style="background:var(--seq-1)"></i>其他住宿式機構</span><span><b style="color:var(--text-primary)">粗體</b>＝合計</span></div>
+  </div>
 </div>
-<p class="insight" id="e3ins"></p>
-
-<div class="ext-head" id="e4"><span class="ext-tag">E4</span><h3>Tableau Public 儀表板</h3></div>
-<p class="sub">以同一份資料在 Tableau Public 重建儀表板，發布後嵌入此處。</p>
-<div class="card">
-  <div id="tableau-slot" class="tbl-embed"></div>
-  <p class="dl" style="margin:12px 0 0"><b style="font-size:13px;margin-right:6px">Tableau 用資料：</b><a href="data/county_indicators.csv" download>各縣市指標（22 縣市）</a><a href="data/nursing_homes_114.csv" download>機構明細（500 家，含經緯度）</a><a href="data/eval_113_114.csv" download>113、114 年度評鑑名單</a></p>
-</div>
+<p class="note" style="margin:10px 0 0">住宿式機構床位數與推估需求床數取自行政院公布之 114 年各縣市住宿式機構床位資料（28-4 子指標）；「其他住宿式機構」＝住宿式機構床位數－本頁一般護理之家開放床數，包含住宿式長照機構、老人福利機構等。該資料未逐項列出納入的機構類型，解讀時以總量為主。金門縣、連江縣未繪於地圖。各項每千名床位數分別四捨五入，合計以總床位數計算。</p>
+<p class="insight" id="e2ins"></p>
 
 <h2>各縣市資料表</h2>
 <p class="sub">點欄位標題可排序。</p>
@@ -253,8 +251,8 @@ footer a{color:var(--accent)}
   <ol class="method">
     <li>納入 113、114 年度評鑑 PDF 名單，比較兩年合格率變化。<b>已完成</b>：見 <a href="#e1">E1</a>。</li>
     <li>加入住宿式長照機構、老人福利機構床位，計算完整的長照住宿資源密度。<b>已完成</b>：見 <a href="#e2">E2</a>。</li>
-    <li>串接「一般護理之家護理人員及照顧服務員人力統計」，觀察人力配置與評鑑結果的關係。<b>已完成</b>：見 <a href="#e3">E3</a>。</li>
-    <li>以 Tableau Public 重建儀表板並嵌入個人網站。<b>資料與嵌入位置已備妥</b>，待發布到 Tableau Public：見 <a href="#e4">E4</a>。</li>
+    <li>串接「一般護理之家護理人員及照顧服務員人力統計」，觀察人力配置與評鑑結果的關係。<b>後續規劃</b>。</li>
+    <li>以 Tableau Public 重建儀表板並嵌入個人網站。<b>後續規劃</b>。</li>
     <li>追蹤《護理機構評鑑辦法》修正條文正式公告的施行日期，並納入不合格機構再評合格後的縮短效期（1～5 年），更新 Q3 推估。<b>持續追蹤</b>。</li>
   </ol>
 </div>
@@ -264,9 +262,7 @@ footer a{color:var(--accent)}
   <a href="https://data.gov.tw/dataset/115950">全國開業護理機構清冊（衛生福利部護理及健康照護司，政府資料開放平臺）</a>；
   <a href="https://www.mohw.gov.tw/cp-189-222-1.html">衛生福利部護理機構評鑑結果名單</a>；
   <a href="https://www.mohw.gov.tw/dl-100209-56a9bbed-be03-4a9a-bf9f-120467190e90.html">衛生福利部《護理機構評鑑辦法》修正草案說明</a>；
-  <a href="https://data.gov.tw/dataset/173203">全國一般護理之家護理人員及照顧服務員人力統計表</a>；
   <a href="https://www.ey.gov.tw/File/E571BC1FB53938C7?A=C">行政院 114 年各縣市住宿式機構床位數與推估需求（28-4 子指標）</a>；
-  <a href="https://www.mohw.gov.tw/dl-93144-02b44e93-befa-4fa8-8455-153cde79c102.html">護理機構分類設置標準附表二</a>；
   <a href="https://data.gov.tw/dataset/14224">內政部人口數三段年齡組─按區域別分</a>；
   縣市界線：taiwan-atlas（MIT 授權，資料源自內政部國土測繪中心）。</p>
   <p>本頁為課程期中雛形，數字僅供教學與分析參考，正式資訊以主管機關公告為準。</p>
@@ -531,78 +527,79 @@ document.getElementById('ins3').innerHTML = `<b>初步發現：</b>115～119 年
   const up = rows1.filter(r => !r.nat && r.b > r.a + 1).map(r => r.k), dn = rows1.filter(r => !r.nat && r.b < r.a - 1).map(r => r.k);
   document.getElementById('e1ins').innerHTML = `<b>延伸發現：</b>114 年度受評家數是 113 年度的 ${(T.ev114 / T.ev113).toFixed(1)} 倍，合格比率由 ${pc(pass113)} 升至 ${pc(pass114)}。主要縣市中，${dn.join('、')}的不合格比率下降，${up.join('、')}上升，其中高雄市由 ${pc(rows1.find(r => r.k === '高雄市').a)} 升至 ${pc(rows1.find(r => r.k === '高雄市').b)}，是 114 年度最需關注的縣市。113 年度不合格的 ${T.f113} 家中，${T.re_ev} 家於 114 年度再評、${T.re_ev - T.re_fail} 家改善為合格，仍有 ${T.re_fail} 家連續不合格；另 ${T.f113 - T.re_ev} 家未列於 114 年度名單。兩年受評的機構組成不同（113 年度多為新北市、臺南市），比率差異不全然代表品質變化。`;
 
-  // E2
-  const nat2 = T.res_beds / T.pop65 * 1000;
-  const rows2 = [...X.county].sort((p, q) => q.res_per_1k - p.res_per_1k);
+  // E2 (integers, map linked with ranking)
+  const nat2 = T.res_beds / T.pop65 * 1000, natNh = T.nh_beds / T.pop65 * 1000;
+  const E2 = X.county.map(c => { const tot = Math.round(c.res_per_1k), nh = Math.round(c.nh_per_1k); return {...c, tot, nh, oth: tot - nh}; });
+  const e2by = Object.fromEntries(E2.map(c => [c.county, c]));
+  E2.slice().sort((a, b) => b.res_per_1k - a.res_per_1k).forEach((c, i) => c.rank = i + 1);
+  const rows2 = E2.slice().sort((a, b) => b.res_per_1k - a.res_per_1k || b.nh - a.nh);
+  const tip2 = c => `<b>${c.county}</b>（第 ${c.rank} 名）<br>每千名長者住宿式床位 <b>${c.tot}</b> 床<br>　一般護理之家 ${c.nh} 床＋其他住宿式機構 ${c.oth} 床<br>總床位 ${fmt(c.res_beds)} 床（一般護理之家 ${fmt(c.nh_beds)}、其他 ${fmt(c.other_beds)}）<br>推估需求 ${fmt(c.res_need)} 床，設立床位／需求 ${Math.round(c.supply_pct)}%`;
+  // bars
   {
-    const W = 760, L = 64, R = 60, rh = 22, y0 = 24, H = y0 + rows2.length * rh + 30, max = 56;
+    const W = 460, L = 58, R = 34, rh = 25, y0 = 26, max = 56;
+    const H = y0 + rows2.length * rh + 22;
     const svg = d3.select('#e2chart').attr('viewBox', `0 0 ${W} ${H}`);
     const x = d3.scaleLinear().domain([0, max]).range([L, W - R]);
-    svg.append('g').selectAll('line').data([0, 10, 20, 30, 40, 50]).join('line').attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', y0 - 6).attr('y2', H - 24).attr('stroke', 'var(--grid)');
-    svg.append('g').selectAll('text').data([0, 10, 20, 30, 40, 50]).join('text').attr('x', d => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text(d => d);
-    svg.append('line').attr('x1', x(nat2)).attr('x2', x(nat2)).attr('y1', y0 - 10).attr('y2', H - 24).attr('stroke', 'var(--text-primary)').attr('stroke-dasharray', '3 3').attr('stroke-width', 1.2);
-    svg.append('text').attr('x', x(nat2) + 4).attr('y', y0 - 12).text(`全國平均 ${nat2.toFixed(1)}`);
-    const g = svg.append('g').selectAll('g').data(rows2).join('g').attr('transform', (d, i) => `translate(0,${y0 + i * rh})`);
-    g.append('text').attr('class', 'lbl').attr('x', L - 8).attr('y', rh / 2 + 2).attr('text-anchor', 'end').text(d => d.county);
-    g.append('rect').attr('x', L).attr('y', 3).attr('height', rh - 8).attr('width', d => x(d.nh_per_1k) - L).attr('fill', 'var(--series-1)');
-    g.append('rect').attr('x', d => x(d.nh_per_1k) + (d.nh_per_1k > 0 ? 1.5 : 0)).attr('y', 3).attr('height', rh - 8).attr('rx', 3).attr('width', d => Math.max(0, x(d.res_per_1k) - x(d.nh_per_1k) - 1.5)).attr('fill', 'var(--seq-1)');
-    g.append('text').attr('x', d => x(d.res_per_1k) + 6).attr('y', rh / 2 + 2).attr('stroke', 'var(--surface-1)').attr('stroke-width', 4).attr('paint-order', 'stroke').text(d => d.res_per_1k.toFixed(1));
-    g.append('rect').attr('class', 'hit').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rh)
-      .on('mousemove', (e, d) => showTip(e, `<b>${d.county}</b><br>住宿式機構床位 <b>${fmt(d.res_beds)}</b> 床（每千名長者 ${d.res_per_1k.toFixed(1)} 床）<br>一般護理之家 ${fmt(d.nh_beds)} 床（占 ${d.nh_share}%）<br>其他住宿式機構 ${fmt(d.other_beds)} 床<br>推估需求 ${fmt(d.res_need)} 床，設立床位／需求 ${d.supply_pct}%`)).on('mouseleave', hideTip);
+    svg.append('line').attr('x1', x(nat2)).attr('x2', x(nat2)).attr('y1', y0 - 10).attr('y2', H - 18).attr('stroke', 'var(--text-primary)').attr('stroke-dasharray', '3 3').attr('stroke-width', 1.1);
+    svg.append('text').attr('x', x(nat2) + 4).attr('y', y0 - 12).text(`全國平均 ${Math.round(nat2)}`);
+    const g = svg.append('g').selectAll('g').data(rows2).join('g').attr('class', 'row').attr('transform', (d, i) => `translate(0,${y0 + i * rh})`);
+    g.append('text').attr('class', 'lbl').attr('x', L - 8).attr('y', rh / 2 + 3).attr('text-anchor', 'end').text(d => d.county);
+    const bx = d => x(d.nh_per_1k);
+    g.append('rect').attr('x', L).attr('y', 3).attr('height', rh - 7).attr('width', d => Math.max(0, bx(d) - L)).attr('fill', 'var(--series-1)');
+    g.append('rect').attr('x', d => bx(d) + (d.nh_per_1k > 0 ? 1.5 : 0)).attr('y', 3).attr('height', rh - 7).attr('rx', 3).attr('width', d => Math.max(0, x(d.res_per_1k) - bx(d) - 1.5)).attr('fill', 'var(--seq-1)');
+    g.filter(d => bx(d) - L >= 20).append('text').attr('x', d => (L + bx(d)) / 2).attr('y', rh / 2 + 3).attr('text-anchor', 'middle').style('fill', '#fff').style('font-size', '11px').style('font-weight', 600).text(d => d.nh);
+    g.filter(d => x(d.res_per_1k) - bx(d) >= 20).append('text').attr('x', d => (bx(d) + x(d.res_per_1k)) / 2).attr('y', rh / 2 + 3).attr('text-anchor', 'middle').style('font-size', '11px').attr('class', 'lbl').text(d => d.oth);
+    g.append('text').attr('class', 'lbl').attr('x', d => x(d.res_per_1k) + 5).attr('y', rh / 2 + 3).style('font-weight', 700).attr('stroke', 'var(--surface-1)').attr('stroke-width', 4).attr('paint-order', 'stroke').text(d => d.tot);
+    g.append('rect').attr('class', 'hit pick').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rh).attr('tabindex', 0).attr('role', 'button').attr('aria-label', d => `${d.county} ${d.tot}`)
+      .on('mousemove', (e, d) => { showTip(e, tip2(d)); hover2(d.county); }).on('mouseleave', () => { hideTip(); hover2(null); })
+      .on('click', (e, d) => lock2(d.county)).on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lock2(d.county); } })
+      .on('focus', (e, d) => hover2(d.county)).on('blur', () => hover2(null));
   }
-  const tp = byC['臺北市'], tpe = X.county.find(c => c.county === '臺北市');
-  const lowNeed = [...X.county].sort((p, q) => p.supply_pct - q.supply_pct).slice(0, 5);
-  document.getElementById('e2ins').innerHTML = `<b>延伸發現：</b>納入其他住宿式機構後，全國每千名長者有 ${nat2.toFixed(1)} 張住宿式床位，一般護理之家約占 ${(T.nh_beds / T.res_beds * 100).toFixed(0)}%。臺北市從只算一般護理之家的 ${tp.beds_per_1k65.toFixed(1)} 床升為 ${tpe.res_per_1k.toFixed(1)} 床，證實 Q1 低估的推測，但仍是本島最低；其設立床位只達推估需求的 ${tpe.supply_pct}%。設立床位相對需求最不足的是 ${lowNeed.map(c => `${c.county}（${c.supply_pct}%）`).join('、')}，比單看一般護理之家更能指出資源缺口。`;
-
-  // E3
-  const pts3 = X.county.filter(c => c.ev114 > 0 && c.nh_beds > 0);
-  const spear = (a, b) => { const rk = v => { const s = [...v].map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]); const r = Array(v.length); let i = 0; while (i < s.length) { let j = i; while (j + 1 < s.length && s[j + 1][0] === s[i][0]) j++; for (let k = i; k <= j; k++) r[s[k][1]] = (i + j) / 2 + 1; i = j + 1; } return r; }; const ra = rk(a), rb = rk(b), m = (ra.length + 1) / 2; let num = 0, da = 0, db = 0; ra.forEach((x, i) => { num += (x - m) * (rb[i] - m); da += (x - m) ** 2; db += (rb[i] - m) ** 2; }); return num / Math.sqrt(da * db); };
-  const big3 = pts3.filter(c => c.ev114 >= 5);
-  const rho = {aide: spear(big3.map(c => c.aide_per100), big3.map(c => c.f114 / c.ev114)), nurse: spear(big3.map(c => c.nurse_per100), big3.map(c => c.f114 / c.ev114))};
-  const W3 = 760, H3 = 380, L3 = 56, R3 = 20, T3 = 20, B3 = 44;
-  const svg3 = d3.select('#e3chart').attr('viewBox', `0 0 ${W3} ${H3}`);
-  const yS = d3.scaleLinear().domain([0, 55]).range([H3 - B3, T3]);
-  const rS = d3.scaleSqrt().domain([0, 40]).range([0, 13]);
-  const layer3 = svg3.append('g');
-  function draw3(kind){
-    hideTip(); layer3.selectAll('*').remove();
-    const v = c => kind === 'aide' ? c.aide_per100 : c.nurse_per100, legal = kind === 'aide' ? 20 : 100 / 15;
-    const xS = d3.scaleLinear().domain(kind === 'aide' ? [15, 45] : [5, 16]).range([L3, W3 - R3]);
-    layer3.append('g').selectAll('line').data(yS.ticks(5)).join('line').attr('x1', L3).attr('x2', W3 - R3).attr('y1', d => yS(d)).attr('y2', d => yS(d)).attr('stroke', 'var(--grid)');
-    layer3.append('g').selectAll('text').data(yS.ticks(5)).join('text').attr('x', L3 - 6).attr('y', d => yS(d) + 4).attr('text-anchor', 'end').text(d => d + '%');
-    layer3.append('g').selectAll('text').data(xS.ticks(6)).join('text').attr('x', d => xS(d)).attr('y', H3 - B3 + 18).attr('text-anchor', 'middle').text(d => d);
-    layer3.append('text').attr('x', (L3 + W3 - R3) / 2).attr('y', H3 - 6).attr('text-anchor', 'middle').text(kind === 'aide' ? '每 100 床照顧服務員數（人）' : '每 100 床護理人員數（人）');
-    layer3.append('text').attr('x', 4).attr('y', T3 - 6).text('114 年度不合格比率');
-    layer3.append('line').attr('x1', xS(legal)).attr('x2', xS(legal)).attr('y1', T3).attr('y2', H3 - B3).attr('stroke', 'var(--text-secondary)').attr('stroke-dasharray', '4 3');
-    layer3.append('text').attr('x', xS(legal) + 4).attr('y', T3 + 12).text(`法定最低 ${legal.toFixed(kind === 'aide' ? 0 : 1)}`);
-    document.getElementById('e3ref').textContent = `法定最低（每百床 ${legal.toFixed(kind === 'aide' ? 0 : 1)} 人）`;
-    const sorted = [...pts3].sort((a, b) => b.ev114 - a.ev114);
-    const g = layer3.append('g').selectAll('g').data(sorted).join('g');
-    g.append('circle').attr('cx', c => xS(v(c))).attr('cy', c => yS(c.f114 / c.ev114 * 100)).attr('r', c => Math.max(3.5, rS(c.ev114)))
-      .attr('fill', 'var(--series-1)').attr('fill-opacity', .55).attr('stroke', 'var(--series-1)').attr('stroke-width', 1.2)
-      .on('mousemove', (e, c) => showTip(e, `<b>${c.county}</b><br>每百床照顧服務員 ${c.aide_per100}、護理人員 ${c.nurse_per100} 人<br>114 年度受評 ${c.ev114} 家，不合格 ${c.f114} 家（${pc(c.f114 / c.ev114 * 100)}）`)).on('mouseleave', hideTip);
-    const placed = [], lab = [];
-    [...sorted].filter(c => c.ev114 >= 8 || c.f114 / c.ev114 >= .25).forEach(c => {
-      const cx = xS(v(c)), cy = yS(c.f114 / c.ev114 * 100), rr = Math.max(3.5, rS(c.ev114)), w = c.county.length * 12.5, h = 14;
-      const opts = [[cx + rr + 3, cy + 4, 'start'], [cx - rr - 3, cy + 4, 'end'], [cx + rr + 2, cy - rr - 2, 'start'], [cx + rr + 2, cy + rr + 12, 'start']];
-      const box = ([x, y, a]) => ({x0: a === 'end' ? x - w : x, x1: a === 'end' ? x : x + w, y0: y - h + 2, y1: y + 2});
-      const hit = b => placed.some(q => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0) || sorted.some(o => o !== c && (() => { const ox = xS(v(o)), oy = yS(o.f114 / o.ev114 * 100), orr = Math.max(3.5, rS(o.ev114)); return ox + orr > b.x0 && ox - orr < b.x1 && oy + orr > b.y0 && oy - orr < b.y1; })());
-      const pick = opts.find(o => !hit(box(o)));
-      if (pick) { placed.push(box(pick)); lab.push({c, x: pick[0], y: pick[1], a: pick[2]}); }
-    });
-    layer3.append('g').selectAll('text').data(lab).join('text').attr('x', d => d.x).attr('y', d => d.y).attr('text-anchor', d => d.a).style('pointer-events', 'none').attr('class', 'lbl').text(d => d.c.county);
-    const r = rho[kind];
-    document.getElementById('e3ins').innerHTML = `<b>延伸發現：</b>各縣市每百床${kind === 'aide' ? '照顧服務員' : '護理人員'}介於 ${d3.min(pts3, v).toFixed(1)}～${d3.max(pts3, v).toFixed(1)} 人，${d3.min(pts3, v) >= legal ? '均高於' : '部分低於'}法定最低的 ${legal.toFixed(kind === 'aide' ? 0 : 1)} 人。在 114 年度受評 5 家以上的 ${big3.length} 個縣市中，人力比與不合格比率的等級相關係數為 ${r.toFixed(2)}，接近 0，看不出「人力越多、不合格越少」的關係。人力統計以開放床數計算、未扣除空床，且只有縣市合計；要確認人力與評鑑結果的關係，需取得機構層級的人力資料。`;
+  // map
+  const MEAS = {
+    all: {lab: '全部住宿式床位', v: c => c.res_per_1k, br: [15, 20, 25, 30, 40]},
+    nh: {lab: '一般護理之家', v: c => c.nh_per_1k, br: [6, 8, 10, 14, 18]},
+    oth: {lab: '其他住宿式機構', v: c => c.res_per_1k - c.nh_per_1k, br: [10, 15, 20, 25, 30]}
+  };
+  let meas = 'all';
+  const svgM = d3.select('#e2map');
+  const mp = svgM.append('g').selectAll('path').data(feats).join('path').attr('d', path).attr('class', 'cty').attr('data-c', f => nm(f)).attr('stroke', 'var(--surface-1)').attr('stroke-width', 1.1)
+    .on('mousemove', (e, f) => { const c = e2by[nm(f)]; if (c) { showTip(e, tip2(c)); hover2(c.county); } })
+    .on('mouseleave', () => { hideTip(); hover2(null); })
+    .on('click', (e, f) => { e.stopPropagation(); if (e2by[nm(f)]) lock2(nm(f)); });
+  svgM.on('click', () => { if (locked2) lock2(locked2); });
+  function paint(){
+    const M = MEAS[meas], bin = v => M.br.filter(b => v >= b).length;
+    mp.attr('fill', f => { const c = e2by[nm(f)]; return c ? `var(${seqVars[bin(M.v(c))]})` : 'var(--none)'; });
+    document.getElementById('e2maplegend').innerHTML = `<span>${M.lab}（每千名長者）：</span>` + seqVars.map((s, i) => `<span><i class="sw" style="background:var(${s})"></i>${i === 0 ? '< ' + M.br[0] : i === 5 ? '≥ ' + M.br[4] : M.br[i - 1] + '–' + M.br[i]}</span>`).join('');
+    ['all', 'nh', 'oth'].forEach(k => document.getElementById('e2-' + k).setAttribute('aria-pressed', k === meas));
   }
-  const bA = document.getElementById('bt-aide'), bN = document.getElementById('bt-nurse');
-  const set3 = k => { bA.setAttribute('aria-pressed', k === 'aide'); bN.setAttribute('aria-pressed', k === 'nurse'); draw3(k); };
-  bA.onclick = () => set3('aide'); bN.onclick = () => set3('nurse'); set3('aide');
-
-  // E4 Tableau
-  const TABLEAU_URL = '';
-  const slot = document.getElementById('tableau-slot');
-  if (TABLEAU_URL) { slot.className = ''; slot.innerHTML = `<iframe src="${TABLEAU_URL}${TABLEAU_URL.includes('?') ? '&' : '?'}:showVizHome=no&:embed=true" title="Tableau Public 儀表板" style="width:100%;height:820px;border:0;border-radius:10px" loading="lazy"></iframe>`; }
-  else { slot.innerHTML = '<b style="color:var(--text-primary)">Tableau Public 儀表板尚未發布</b><br>以下三份資料已整理成 Tableau 可直接匯入的格式；在 Tableau Public 發布後，把儀表板網址填入本頁的 TABLEAU_URL，即會在此顯示。'; }
+  ['all', 'nh', 'oth'].forEach(k => document.getElementById('e2-' + k).onclick = () => { meas = k; paint(); apply2(locked2); });
+  // linked selection
+  let locked2 = null;
+  function apply2(c){
+    const on = x => !c || x === c;
+    mp.attr('fill-opacity', function(){ return on(this.dataset.c) ? 1 : .28; })
+      .attr('stroke', function(){ return c && this.dataset.c === c ? 'var(--text-primary)' : 'var(--surface-1)'; })
+      .attr('stroke-width', function(){ return c && this.dataset.c === c ? 2.2 : 1.1; });
+    if (c) mp.filter(function(){ return this.dataset.c === c; }).raise();
+    d3.selectAll('#e2chart g.row').attr('opacity', d => on(d.county) ? 1 : .3);
+    const s = document.getElementById('e2sel');
+    if (!c) { s.innerHTML = '<span class="hint">滑過或點選地圖、右側長條圖中的縣市，兩邊會同步標示；點選可固定選取，再點一次或按 Esc 取消。上方按鈕可切換地圖顯示的指標。</span>'; return; }
+    const k = e2by[c], diff = k.res_per_1k - nat2;
+    s.innerHTML = (locked2 ? '<span class="lock">已固定</span>' : '') +
+      `<span><b>${k.county}</b>　每千名長者住宿式床位 <b>${k.tot}</b> 床（一般護理之家 <b>${k.nh}</b>＋其他住宿式機構 <b>${k.oth}</b>），第 ${k.rank}／${E2.length} 名，${diff >= 0 ? '高於' : '低於'}全國平均 ${Math.abs(Math.round(diff))} 床${['金門縣', '連江縣'].includes(c) ? '・未繪於地圖' : ''}</span>` +
+      (locked2 ? '<button type="button" id="e2clear">清除選取</button>' : '') +
+      `<span class="fl">總床位 ${fmt(k.res_beds)} 床；推估需求 ${fmt(k.res_need)} 床，設立床位／需求 ${Math.round(k.supply_pct)}%</span>`;
+    const b = document.getElementById('e2clear'); if (b) b.onclick = () => lock2(locked2);
+  }
+  function hover2(c){ apply2(c || locked2); }
+  function lock2(c){ locked2 = locked2 === c ? null : c; apply2(locked2); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && locked2) lock2(locked2); });
+  paint(); apply2(null);
+  const tpe = e2by['臺北市'];
+  const lowNeed = E2.slice().sort((p, q) => p.supply_pct - q.supply_pct).slice(0, 5);
+  document.getElementById('e2ins').innerHTML = `<b>延伸發現：</b>納入其他住宿式機構後，全國每千名長者有 <b>${Math.round(nat2)}</b> 張住宿式床位，其中一般護理之家 ${Math.round(natNh)} 床、其他住宿式機構 ${Math.round(nat2) - Math.round(natNh)} 床（一般護理之家約占 ${Math.round(T.nh_beds / T.res_beds * 100)}%）。臺北市從只算一般護理之家的 ${tpe.nh} 床升為 ${tpe.tot} 床（一般護理之家 ${tpe.nh}＋其他 ${tpe.oth}），證實 Q1 低估的推測，但仍是本島最低；其設立床位只達推估需求的 ${Math.round(tpe.supply_pct)}%。設立床位相對需求最不足的是 ${lowNeed.map(c => `${c.county}（${Math.round(c.supply_pct)}%）`).join('、')}。`;
 })();
 // ---------- table ----------
 const q2c = Object.fromEntries(DATA.q2.county.map(x => [x.county, x]));
